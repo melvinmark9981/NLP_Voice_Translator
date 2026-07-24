@@ -1,0 +1,24 @@
+# Python and Environments
+venv/
+__pycache__/
+*.pyc
+
+# Temporary Audio Files
+*.mp3
+*.wav
+
+# Ignore large datasets if you downloaded any locally
+*.csv
+*.jsonl
+
+mbart_es_results/
+
+# Large model weights and datasets (too big for GitHub — share via Drive/Release)
+*.pt
+*.npz
+
+# Internal model-comparison files (excluded from the public repo)
+compare_models.py
+compare_results.md
+liwei_eval_results.csv
+model_comparison_3way.csv

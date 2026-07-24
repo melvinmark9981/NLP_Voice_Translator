@@ -1,0 +1,32 @@
+# ============================================================
+# Pinned dependencies for desktop_app.py (Windows, Python 3.11)
+# Verified working 2026-07-09 on Windows 11, Python 3.11.8, CPU torch.
+#
+#   pip install -r requirements.txt
+#
+# NOTE: also requires the ffmpeg SYSTEM binary (not a pip package) for
+# Whisper audio decoding. On Windows install with:
+#   winget install --id Gyan.FFmpeg -e
+# then open a new terminal so ffmpeg is on PATH.
+# ============================================================
+
+# --- Core ML stack ---
+# torch is CPU build here; matched numpy pin below is required (torch 2.3.0
+# is compiled against numpy 1.x and breaks on numpy 2.x).
+torch==2.3.0
+numpy==1.26.4
+
+# transformers 4.46.3 + peft 0.19.1 must be kept together: the LoRA adapter
+# in saved_lora_adapter/ was saved by peft 0.19.1, whose config format the
+# older transformers 4.41.x could not import (EncoderDecoderCache error).
+transformers==4.46.3
+peft==0.19.1
+sentencepiece==0.2.1
+accelerate==1.14.0
+
+# --- Speech / audio ---
+openai-whisper==20250625
+SpeechRecognition
+pyaudio==0.2.14
+edge-tts==7.2.8
+pygame==2.6.1
